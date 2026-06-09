@@ -1,0 +1,23 @@
+{
+  "name": "GateOne — Fast, Secure, Verified Access",
+  "short_name": "GateOne",
+  "description": "Enterprise visitor and gate access management, optimized for iPad.",
+  "id": "/dashboard",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#F4FBF7",
+  "theme_color": "#0E8A66",
+  "categories": ["business", "productivity", "security"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
