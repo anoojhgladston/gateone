@@ -1,21 +1,19 @@
 /* GateOne service worker — app-shell caching for an installable, Safari-on-iPad PWA. */
-const CACHE = "gateone-v1";
-const APP_SHELL = [
-  "/",
-  "/dashboard",
-  "/entry",
-  "/active",
-  "/visit-log",
-  "/login",
+/* Bump CACHE_VERSION on every production deploy to evict stale caches. */
+const CACHE_VERSION = "2026-06-11";
+const CACHE = "gateone-" + CACHE_VERSION;
+
+const STATIC_ASSETS = [
   "/manifest.webmanifest",
   "/logo.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
+  "/icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(APP_SHELL).catch(() => null))
+    caches.open(CACHE).then((cache) => cache.addAll(STATIC_ASSETS).catch(() => null))
   );
   self.skipWaiting();
 });
@@ -36,7 +34,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for navigations so fresh content wins; fall back to cache offline.
+  // Let Next.js handle its own static chunks — the browser HTTP cache already
+  // caches these with immutable headers. SW caching them causes stale-chunk
+  // errors after redeploys.
+  if (url.pathname.startsWith("/_next/")) return;
+
+  // Network-first for navigations so fresh HTML wins; fall back to cache when offline.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -45,12 +48,12 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((c) => c.put(request, copy));
           return res;
         })
-        .catch(() => caches.match(request).then((r) => r || caches.match("/dashboard")))
+        .catch(() => caches.match(request).then((r) => r || caches.match("/")))
     );
     return;
   }
 
-  // Cache-first for static assets.
+  // Cache-first for stable assets (icons, manifest).
   event.respondWith(
     caches.match(request).then(
       (cached) =>

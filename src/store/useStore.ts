@@ -174,15 +174,34 @@ export const useStore = create<StoreState>((set, get) => ({
   init: () => {
     if (get().ready) return;
     const visitors = api.load();
-    set({ visitors, ready: true });
+    let restoredUser: Officer | null = null;
+    let restoredGate = get().gate;
+    let restoredShift = get().shift;
+    try {
+      const raw = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("gateone_session") : null;
+      if (raw) {
+        const s = JSON.parse(raw);
+        restoredUser = s.user ?? null;
+        restoredGate = s.gate ?? restoredGate;
+        restoredShift = s.shift ?? restoredShift;
+      }
+    } catch {}
+    set({ visitors, ready: true, user: restoredUser, gate: restoredGate, shift: restoredShift });
   },
 
   login: (officer, gate, shift) => {
-    set({ user: { name: officer, role: "Security Officer" }, gate, shift });
+    const user: Officer = { name: officer, role: "Security Officer" };
+    try {
+      sessionStorage.setItem("gateone_session", JSON.stringify({ user, gate, shift }));
+    } catch {}
+    set({ user, gate, shift });
     get().toast("Shift started · " + gate, "success", "Welcome, " + officer);
   },
 
-  logout: () => set({ user: null, drawerVisitorId: null, exitVisitorId: null }),
+  logout: () => {
+    try { sessionStorage.removeItem("gateone_session"); } catch {}
+    set({ user: null, drawerVisitorId: null, exitVisitorId: null });
+  },
 
   toast: (message, type = "info", title = "GateOne") => {
     const id = uid();
