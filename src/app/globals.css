@@ -1573,3 +1573,82 @@ html, body { overflow-x: hidden; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .route-motion { transition: none !important; }
 }
+
+
+/* ── ENTRY SCREEN — enterprise two-column sticky layout ─────────
+   Left column scrolls independently; right summary stays in view.
+   No page-level scroll on desktop. Targets: ≥ 980 px / iPad 1134×840.
+   ─────────────────────────────────────────────────────────── */
+
+/* Remove screen-level bottom padding — .flow handles clearance below. */
+#scr-entry {
+  padding-bottom: 0;
+}
+
+/* Two-column enterprise grid with a locked height so .flow can scroll.
+   ~250 px ≈ topbar (≈110 px) + screen-pad-top (28 px) + page-head (≈108 px).
+   Page total height ≈ 100dvh → body scroll stays 0, only left col scrolls. */
+#scr-entry .entry-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 360px !important;
+  gap: 24px !important;
+  align-items: stretch;      /* .flow fills grid-cell height; .entry-side overrides per-item */
+  height: calc(100vh - 250px);
+  height: calc(100dvh - 250px);
+  min-height: 360px;
+}
+
+/* Left column: independently scrollable form. */
+#scr-entry .flow {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-bottom: 160px;     /* keep content above the fixed bottom nav */
+}
+
+/* Prevent flex children from shrinking — ensures content overflows and scrolls
+   rather than compressing to fit the container height. */
+#scr-entry .flow > * {
+  flex-shrink: 0;
+}
+
+/* Right column: anchored at the top, never scrolled off screen.
+   Because page height ≈ 100dvh the sticky offset rarely activates —
+   the card simply stays at its natural painted position. */
+#scr-entry .entry-side {
+  position: sticky !important;
+  top: 24px !important;
+  align-self: start !important;
+  max-height: calc(100vh - 330px);
+  max-height: calc(100dvh - 330px);
+  overflow-y: auto;
+}
+
+/* Tablet: extra bottom clearance to match the larger nav zone. */
+@media (min-width: 768px) {
+  #scr-entry .flow {
+    padding-bottom: 180px;
+  }
+}
+
+/* Mobile / portrait tablet → single column, normal full-page scroll. */
+@media (max-width: 979px) {
+  #scr-entry {
+    padding-bottom: 0;
+  }
+  #scr-entry .entry-layout {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #scr-entry .flow {
+    overflow-y: visible;
+    height: auto;
+    padding-bottom: 160px;
+  }
+  #scr-entry .entry-side {
+    position: static !important;
+    max-height: none !important;
+    overflow-y: visible;
+  }
+}
