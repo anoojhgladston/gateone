@@ -1,0 +1,15 @@
+export {
+  initials,
+  safeType,
+  normPhone,
+  uaeLocalDigits,
+  validUaeMobile,
+  formatExpiry,
+  parseEntry,
+  timeInside,
+  fmtPhone,
+  isOverstay,
+  nowStr,
+  uid,
+  genPass,
+} from "@/lib/format";
