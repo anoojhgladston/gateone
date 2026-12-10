@@ -4,7 +4,10 @@
   "private": true,
   "description": "GateOne — Fast, Secure, Verified Access. Enterprise visitor & gate-pass management, optimized for iPad landscape.",
   "scripts": {
+    "sync:static": "node scripts/sync-static-apps.mjs",
+    "predev": "npm run sync:static",
     "dev": "next dev",
+    "prebuild": "npm run sync:static",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

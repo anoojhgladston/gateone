@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async rewrites() {
+    return [
+      // The web administration app is a self-contained HTML application
+      // published to /public by scripts/sync-static-apps.mjs. This makes it
+      // reachable at a clean /web, with direct access and refresh working.
+      { source: "/web", destination: "/web/index.html" },
+    ];
+  },
   async headers() {
     return [
       {

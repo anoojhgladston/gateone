@@ -1,0 +1,171 @@
+/* ============================================================================
+   GateOne — SHARED DESIGN FOUNDATIONS
+   ----------------------------------------------------------------------------
+   Single source of truth for colour, typography, elevation, motion and shape
+   across all three GateOne applications (iPad, mobile, web).
+
+   The iPad application is the visual reference: every colour value below is
+   taken verbatim from the production iPad design system that previously lived
+   inline in src/app/globals.css. Nothing here is a new colour.
+
+   HOW TO USE
+   ----------
+   Never hardcode a brand hex in an application stylesheet. Each app keeps its
+   own historical token names, but those names must now RESOLVE to the
+   canonical `--go-*` tokens defined here:
+
+     globals.css (iPad)     --coral  : var(--go-brand)
+     tokens.css  (mobile)   --g-500  : var(--go-brand)
+     Web.html    (web)      --primary: var(--go-brand)
+
+   That keeps each codebase's existing class names working untouched while
+   giving the product one place to change a colour.
+
+   DELIBERATE DIVERGENCE
+   ---------------------
+   Shape (radius) is the one scale that is genuinely platform-specific: a
+   28px card radius reads as premium on a tablet and as bloated on a phone.
+   Both scales are therefore defined here EXPLICITLY and named by platform
+   (--go-r-tablet-*, --go-r-phone-*) rather than being two different values
+   hiding behind the same token name, which is what caused the drift this
+   file exists to end.
+   ============================================================================ */
+
+:root{
+
+  /* ── BRAND ────────────────────────────────────────────────────────────────
+     GateOne green. --go-brand is the single primary; --go-accent is the
+     lighter partner used in gradients, avatars and the dark-mode accent.     */
+  --go-brand:#0E8A66;
+  --go-brand-strong:#0A6B50;
+  --go-brand-deep:#064B39;
+  --go-accent:#34D399;
+  --go-brand-soft:#EAF7F1;
+  --go-brand-tint:rgba(14,138,102,.12);
+  --go-brand-line:rgba(14,138,102,.25);
+  --go-brand-glow:rgba(14,138,102,.18);
+
+  /* ── NEUTRALS ─────────────────────────────────────────────────────────────
+     A green-cast neutral ramp, not a grey or slate one. This is what makes a
+     GateOne surface recognisable even with no brand colour on screen.        */
+  --go-ink:#0F211B;
+  --go-ink-2:#163A30;
+  --go-ink-deep:#0A1B15;        /* dark chrome: web sidebar, toasts          */
+  --go-muted:#5E726B;
+  --go-faint:#9DB0A8;
+  --go-line:#E3ECE7;
+  --go-line-2:#C8D8D0;
+  --go-bg:#F6FAF8;
+  --go-bg-2:#EDF5F1;
+  --go-surface:#FFFFFF;
+
+  /* ── STATUS ───────────────────────────────────────────────────────────────
+     Meaning is fixed product-wide: success/approved = moss, pending/review =
+     amber, blocked/denied/exit = red. Never re-map these per application.    */
+  --go-success:#0F7A5A;
+  --go-success-soft:#E8F7F0;
+  --go-warn:#D97706;
+  --go-warn-soft:#FFF4E5;
+  --go-danger:#DC2626;
+  --go-danger-soft:#FEECEC;
+  --go-danger-line:rgba(220,38,38,.20);
+
+  /* ── GLASS ────────────────────────────────────────────────────────────────
+     The frosted surface the iPad topbar established. Mobile headers and the
+     landing screen now use the same treatment.                               */
+  --go-glass:rgba(255,255,255,.78);
+  --go-glass-strong:rgba(255,255,255,.92);
+  --go-glass-line:rgba(255,255,255,.70);
+  --go-glass-blur:saturate(180%) blur(20px);
+
+  /* ── BACKGROUND ───────────────────────────────────────────────────────────
+     The ambient mesh behind every GateOne surface. Previously only the iPad
+     app had this; a flat background was the single most visible reason the
+     mobile app did not read as the same product.                             */
+  --go-bg-mesh:
+    radial-gradient(900px 600px at 88% -10%, rgba(14,138,102,.10), transparent 60%),
+    radial-gradient(700px 500px at -8% 12%, rgba(188,227,206,.30), transparent 55%),
+    linear-gradient(180deg, #F4FBF7 0%, #E9F6EF 100%);
+
+  /* ── GRADIENTS ────────────────────────────────────────────────────────────
+     Brand green only. The dark-navy hero gradients the mobile app used
+     (#0C2A22 → #0F3D2E) are retired: they belonged to no other surface in
+     the product. --go-g-viewfinder is kept dark on purpose — it backs the
+     camera/QR scan frame, where dark is functional, not decorative.          */
+  --go-g-brand:linear-gradient(135deg, var(--go-brand), var(--go-accent));
+  --go-g-brand-deep:linear-gradient(135deg, var(--go-brand), var(--go-brand-deep));
+  --go-g-progress:linear-gradient(90deg, var(--go-brand), var(--go-success));
+  --go-g-viewfinder:linear-gradient(135deg,#0C2A22,#071A12);
+
+  /* ── TYPOGRAPHY ───────────────────────────────────────────────────────────  */
+  --go-font-sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --go-font-mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --go-tracking-tight:-.02em;
+  --go-tracking-body:-.005em;
+  --go-tracking-caps:.08em;
+
+  /* ── SHAPE ────────────────────────────────────────────────────────────────
+     Two intentional scales. Pick by platform, never by eye.                  */
+  --go-r-tablet-sm:12px;
+  --go-r-tablet-md:16px;
+  --go-r-tablet-lg:22px;
+  --go-r-tablet-xl:28px;
+
+  --go-r-phone-sm:10px;
+  --go-r-phone-md:12px;
+  --go-r-phone-lg:14px;
+  --go-r-phone-xl:18px;
+  --go-r-phone-2xl:22px;
+  --go-r-phone-3xl:26px;
+
+  --go-r-pill:999px;
+
+  /* ── ELEVATION ────────────────────────────────────────────────────────────
+     One ink-tinted ramp for the whole product. Mobile previously used a
+     separate single-layer ramp; it now resolves onto these.                  */
+  --go-sh-1:0 1px 2px rgba(16,40,32,.04), 0 8px 24px -12px rgba(16,40,32,.12);
+  --go-sh-2:0 1px 3px rgba(16,40,32,.05), 0 18px 40px -20px rgba(16,40,32,.18);
+  --go-sh-3:0 2px 6px rgba(16,40,32,.06), 0 32px 64px -24px rgba(16,40,32,.22);
+  --go-sh-float:0 24px 60px -24px rgba(16,40,32,.20);
+  --go-sh-brand:0 16px 36px -16px rgba(14,138,102,.35);
+  --go-sh-brand-lg:0 20px 60px -20px rgba(14,138,102,.45);
+
+  /* ── MOTION ───────────────────────────────────────────────────────────────
+     One standard curve. The two apps previously both called their curve
+     "--ease" while using different beziers, so identical-looking code
+     animated differently on each platform.                                    */
+  --go-ease:cubic-bezier(.22,.8,.28,1);
+  --go-ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --go-t-fast:150ms;
+  --go-t-norm:250ms;
+  --go-t-slow:700ms;
+
+  /* ── ERGONOMICS ───────────────────────────────────────────────────────────  */
+  --go-tap:44px;
+}
+
+/* ── DARK SURFACES ──────────────────────────────────────────────────────────
+   Only the mobile application ships a dark theme today. The overrides live
+   with it (scoped to .mobile-app[data-theme="dark"]), but the dark values it
+   uses are declared here so that when iPad or web gain dark mode they inherit
+   the same ones rather than inventing a third set.                            */
+:root{
+  --go-dark-brand:#34D399;
+  --go-dark-brand-strong:#22B583;
+  --go-dark-brand-deep:#189169;
+  --go-dark-ink:#EAF3EE;
+  --go-dark-ink-2:#C9DED4;
+  --go-dark-muted:#8FA79C;
+  --go-dark-faint:#5C7268;
+  --go-dark-bg:#0B1712;
+  --go-dark-surface:#0F211B;
+  --go-dark-surface-2:#16281F;
+  --go-dark-line:rgba(234,243,238,.10);
+  --go-dark-line-2:rgba(234,243,238,.16);
+  --go-dark-glass:rgba(15,33,27,.75);
+  --go-dark-glass-strong:rgba(15,33,27,.90);
+  --go-dark-bg-mesh:
+    radial-gradient(900px 600px at 88% -10%, rgba(52,211,153,.08), transparent 60%),
+    radial-gradient(700px 500px at -8% 12%, rgba(15,122,90,.16), transparent 55%),
+    linear-gradient(180deg, #0B1712 0%, #091410 100%);
+}

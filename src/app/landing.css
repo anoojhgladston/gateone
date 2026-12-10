@@ -1,0 +1,146 @@
+/* ============================================================================
+   GateOne landing screen (route "/").
+   Built entirely on the shared foundations in
+   src/shared/design-tokens/tokens.css — no literal brand colour appears here.
+   All classes are `go-` prefixed per the project convention so they cannot
+   collide with the ported component styles in globals.css.
+   ============================================================================ */
+
+.go-landing{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(28px,5vw,72px) clamp(16px,4vw,32px) 56px;
+  gap:clamp(36px,6vw,64px);
+}
+
+/* ── Masthead ─────────────────────────────────────────────────────────────── */
+.go-lead{max-width:720px}
+.go-identity{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.go-mark{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+  background:var(--go-g-brand);box-shadow:var(--go-sh-brand);flex:none;
+}
+.go-mark svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.go-wordmark{font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--go-ink);line-height:1}
+.go-wordmark span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--go-muted);margin-top:5px}
+
+.go-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 13px;border-radius:var(--go-r-pill);
+  background:var(--go-glass);border:1px solid var(--go-glass-line);
+  backdrop-filter:var(--go-glass-blur);-webkit-backdrop-filter:var(--go-glass-blur);
+  box-shadow:var(--go-sh-1);
+  font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--go-brand);
+}
+.go-eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--go-brand);
+  box-shadow:0 0 0 3px var(--go-brand-glow);display:inline-block}
+
+.go-h1{
+  margin:18px 0 0;
+  font-size:clamp(30px,5.2vw,50px);line-height:1.06;
+  font-weight:800;letter-spacing:-.035em;color:var(--go-ink);
+}
+.go-h1 em{font-style:normal;color:var(--go-brand)}
+.go-lede{
+  margin:16px 0 0;max-width:58ch;
+  font-size:clamp(14.5px,1.6vw,17px);line-height:1.6;
+  font-weight:500;color:var(--go-muted);
+}
+
+/* ── Application cards ────────────────────────────────────────────────────── */
+.go-grid{
+  display:grid;gap:clamp(16px,2.2vw,22px);
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+@media(max-width:1000px){.go-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.go-grid{grid-template-columns:minmax(0,1fr)}}
+
+.go-card{
+  display:flex;flex-direction:column;
+  border-radius:var(--go-r-tablet-xl);
+  background:var(--go-glass);
+  backdrop-filter:var(--go-glass-blur);-webkit-backdrop-filter:var(--go-glass-blur);
+  border:1px solid var(--go-glass-line);
+  box-shadow:var(--go-sh-2);
+  overflow:hidden;
+  text-decoration:none;color:inherit;
+  transition:transform var(--go-t-norm) var(--go-ease),
+             box-shadow var(--go-t-norm) var(--go-ease);
+}
+.go-card:hover{transform:translateY(-4px);box-shadow:var(--go-sh-3)}
+.go-card:focus-visible{outline:2.5px solid var(--go-brand);outline-offset:3px}
+
+/* Preview — each card shows a real screenshot of that application, inset so
+   it reads as a device screen rather than a bleeding crop. */
+.go-preview{
+  position:relative;aspect-ratio:16/10;overflow:hidden;
+  padding:14px 14px 0;
+  background:linear-gradient(180deg,var(--go-bg-2),var(--go-brand-soft));
+  border-bottom:1px solid var(--go-line);
+}
+.go-preview img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+  border-radius:var(--go-r-tablet-sm) var(--go-r-tablet-sm) 0 0;
+  border:1px solid var(--go-line);border-bottom:0;
+  box-shadow:var(--go-sh-2);
+  transition:transform var(--go-t-slow) var(--go-ease);
+}
+.go-card:hover .go-preview img{transform:translateY(-6px)}
+
+/* The phone screenshot is portrait: contain it and let the tinted surface
+   around it do the framing, instead of cropping a phone into a 16:10 box. */
+.go-preview--phone{padding:16px 0 0}
+.go-preview--phone img{
+  width:auto;max-width:46%;margin:0 auto;object-fit:contain;object-position:top center;
+  border-radius:var(--go-r-phone-lg) var(--go-r-phone-lg) 0 0;
+}
+
+.go-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;gap:10px}
+.go-role{font-size:10.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--go-brand)}
+.go-title{font-size:19px;font-weight:700;letter-spacing:-.022em;color:var(--go-ink);line-height:1.2}
+.go-desc{font-size:13.5px;line-height:1.55;font-weight:500;color:var(--go-muted);margin:0}
+
+.go-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.go-tag{
+  font-size:11px;font-weight:600;color:var(--go-muted);
+  background:var(--go-bg-2);border:1px solid var(--go-line);
+  border-radius:var(--go-r-pill);padding:4px 10px;
+}
+
+.go-cta{
+  margin-top:auto;padding-top:18px;
+  display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.go-cta b{
+  display:inline-flex;align-items:center;gap:9px;
+  height:var(--go-tap);padding:0 20px;border-radius:var(--go-r-pill);
+  background:var(--go-brand);color:#fff;
+  font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+  box-shadow:var(--go-sh-brand);
+  transition:background var(--go-t-fast) var(--go-ease);
+}
+.go-card:hover .go-cta b{background:var(--go-brand-strong)}
+.go-cta b svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform var(--go-t-fast) var(--go-ease)}
+.go-card:hover .go-cta b svg{transform:translateX(3px)}
+.go-route{font-family:var(--go-font-mono);font-size:11.5px;font-weight:600;color:var(--go-faint)}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+.go-foot{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;
+  padding-top:8px;border-top:1px solid var(--go-line);
+  font-size:12px;font-weight:600;color:var(--go-faint);
+}
+.go-foot .go-dot{width:5px;height:5px;border-radius:50%;background:var(--go-success)}
+.go-foot span{display:inline-flex;align-items:center;gap:7px}
+
+@media(prefers-reduced-motion:reduce){
+  .go-card,.go-preview img,.go-cta b svg{transition:none}
+  .go-card:hover{transform:none}
+  .go-card:hover .go-preview img{transform:none}
+}

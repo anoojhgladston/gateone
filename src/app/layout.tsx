@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import "@/shared/design-tokens/tokens.css";
 import "./globals.css";
 import { GlobalOverlays } from "@/components/GlobalOverlays";
 import { AppBootstrap } from "@/components/AppBootstrap";

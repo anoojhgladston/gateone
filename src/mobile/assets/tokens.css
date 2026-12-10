@@ -17,43 +17,74 @@
  *     one requires explicit approval, not a per-screen judgment call.
  */
 .mobile-app{
-  --g-50:#EAF7F1; --g-100:rgba(14,138,102,.12); --g-500:#0E8A66; --g-600:#0A6B50; --g-700:#064B39;
-  --g-glow:rgba(14,138,102,.18);
-  --ink:#0F211B; --ink-2:#163A30; --muted:#5E726B; --faint:#9DB0A8;
-  --bg:#F6FAF8; --surface:#FFFFFF; --surface-2:#EDF5F1;
-  --line:#E3ECE7; --line-2:#C8D8D0;
-  --amber:#D97706; --amber-soft:#FFF4E5;
-  --red:#DC2626; --red-soft:#FEECEC;
-  --moss:#0F7A5A; --moss-soft:#E8F7F0;
-  --glass-bg:rgba(255,255,255,.78); --glass-str-bg:rgba(255,255,255,.92);
-  --dark-2:#0C2A22;
-  --g-hero:linear-gradient(160deg,#0C2A22 0%,#0F3D2E 60%,#0A6B50 100%);
-  --g-header:linear-gradient(160deg,#0C2A22 0%,#0F3D2E 100%);
-  --g-progress:linear-gradient(90deg,var(--g-500),var(--moss));
+  /* ------------------------------------------------------------------
+     Mobile application tokens.
+     Every value resolves to the shared GateOne foundations in
+     src/shared/design-tokens/tokens.css — the same file the iPad app
+     reads. The --g-* / --r-* names are kept so none of the component
+     CSS below changes. Do not reintroduce a literal brand hex here.
+     ------------------------------------------------------------------ */
 
-  /* Radius — phone-native scale from the approved spec (structure), not
-     the wider iPad/tablet scale this file used before. --r-xs kept as an
-     alias of --r-sm so nothing already using it silently breaks. */
-  --r-xs:10px; --r-sm:10px; --r-md:12px; --r-lg:14px; --r-xl:18px; --r-2xl:22px; --r-3xl:26px; --r-full:999px;
+  /* Brand */
+  --g-50:var(--go-brand-soft);
+  --g-100:var(--go-brand-tint);
+  --g-500:var(--go-brand);
+  --g-600:var(--go-brand-strong);
+  --g-700:var(--go-brand-deep);
+  --g-glow:var(--go-brand-glow);
 
-  /* Elevation — spec's blur/spread/offset numbers (the "how soft/how far"
-     system), kept in iPad's ink-tinted rgba rather than spec's flat
-     black, so shadows still read as part of the same brand. */
-  --sh-sm:0 2px 12px rgba(16,40,32,.10);
-  --sh-md:0 4px 24px rgba(16,40,32,.15);
-  --sh-lg:0 8px 40px rgba(16,40,32,.20);
-  --sh-green:0 20px 60px -20px rgba(14,138,102,.45);
-  --sh-float:0 24px 60px -24px rgba(16,40,32,.20);
+  /* Neutrals */
+  --ink:var(--go-ink);
+  --ink-2:var(--go-ink-2);
+  --muted:var(--go-muted);
+  --faint:var(--go-faint);
+  --bg:var(--go-bg);
+  --surface:var(--go-surface);
+  --surface-2:var(--go-bg-2);
+  --line:var(--go-line);
+  --line-2:var(--go-line-2);
 
-  /* Motion */
-  --ease:cubic-bezier(.16,1,.3,1);
-  --spring:cubic-bezier(.34,1.56,.64,1);
-  --t-fast:150ms; --t-norm:250ms; --t-slow:700ms;
+  /* Status — meanings fixed product-wide */
+  --amber:var(--go-warn);
+  --amber-soft:var(--go-warn-soft);
+  --red:var(--go-danger);
+  --red-soft:var(--go-danger-soft);
+  --moss:var(--go-success);
+  --moss-soft:var(--go-success-soft);
+
+  /* Glass — the iPad topbar treatment, now shared */
+  --glass-bg:var(--go-glass);
+  --glass-str-bg:var(--go-glass-strong);
+  --dark-2:var(--go-ink-deep);
+
+  /* Gradients. The former dark-navy hero/header gradients are retired —
+     see the UNIFIED SURFACE LAYER at the end of this file. */
+  --g-hero:var(--go-glass);
+  --g-header:var(--go-glass);
+  --g-progress:var(--go-g-progress);
+
+  /* Shape — phone scale, explicitly named as such in the shared file so it
+     can never again silently disagree with the iPad tablet scale. */
+  --r-xs:var(--go-r-phone-sm); --r-sm:var(--go-r-phone-sm); --r-md:var(--go-r-phone-md);
+  --r-lg:var(--go-r-phone-lg); --r-xl:var(--go-r-phone-xl); --r-2xl:var(--go-r-phone-2xl);
+  --r-3xl:var(--go-r-phone-3xl); --r-full:var(--go-r-pill);
+
+  /* Elevation — one shared ink-tinted ramp */
+  --sh-sm:var(--go-sh-1);
+  --sh-md:var(--go-sh-2);
+  --sh-lg:var(--go-sh-3);
+  --sh-green:var(--go-sh-brand-lg);
+  --sh-float:var(--go-sh-float);
+
+  /* Motion — one shared curve (this used to differ from iPad's) */
+  --ease:var(--go-ease);
+  --spring:var(--go-ease-spring);
+  --t-fast:var(--go-t-fast); --t-norm:var(--go-t-norm); --t-slow:var(--go-t-slow);
 
   --nav-h:72px;
-  --shell-w:430px;        /* app shell width — widens at tablet/desktop breakpoints */
-  --tap:44px;             /* minimum comfortable touch target */
-  --content-w:430px;      /* readable column width for forms inside the wider shell */
+  --shell-w:430px;
+  --tap:var(--go-tap);
+  --content-w:430px;
 }
 
 /* Dark theme — toggled via data-theme="dark" on the .mobile-app root (src/mobile/services/theme.ts).
@@ -61,16 +92,19 @@
    same color family as light mode rather than inventing a new one: the accent is iPad's own
    secondary brand shade (--coral-2 / #34D399), and the dark surface is iPad's own --ink value. */
 .mobile-app[data-theme="dark"]{
-  --g-50:rgba(52,211,153,.10); --g-100:rgba(52,211,153,.16); --g-500:#34D399; --g-600:#22B583; --g-700:#189169;
+  --g-50:rgba(52,211,153,.10); --g-100:rgba(52,211,153,.16);
+  --g-500:var(--go-dark-brand); --g-600:var(--go-dark-brand-strong); --g-700:var(--go-dark-brand-deep);
   --g-glow:rgba(52,211,153,.35);
-  --ink:#EAF3EE; --ink-2:#C9DED4; --muted:#8FA79C; --faint:#5C7268;
-  --bg:#0B1712; --surface:#0F211B; --surface-2:#16281F;
-  --line:rgba(234,243,238,.10); --line-2:rgba(234,243,238,.16);
-  --amber:#D97706; --amber-soft:rgba(217,119,6,.16);
-  --red:#DC2626; --red-soft:rgba(220,38,38,.16);
-  --moss:#0F7A5A; --moss-soft:rgba(15,122,90,.18);
-  --glass-bg:rgba(15,33,27,.75); --glass-str-bg:rgba(15,33,27,.90);
-  --g-progress:linear-gradient(90deg,var(--g-500),var(--moss));
+  --ink:var(--go-dark-ink); --ink-2:var(--go-dark-ink-2);
+  --muted:var(--go-dark-muted); --faint:var(--go-dark-faint);
+  --bg:var(--go-dark-bg); --surface:var(--go-dark-surface); --surface-2:var(--go-dark-surface-2);
+  --line:var(--go-dark-line); --line-2:var(--go-dark-line-2);
+  --amber:var(--go-warn); --amber-soft:rgba(217,119,6,.16);
+  --red:var(--go-danger); --red-soft:rgba(220,38,38,.16);
+  --moss:var(--go-success); --moss-soft:rgba(15,122,90,.18);
+  --glass-bg:var(--go-dark-glass); --glass-str-bg:var(--go-dark-glass-strong);
+  --g-hero:var(--go-dark-glass); --g-header:var(--go-dark-glass);
+  --g-progress:var(--go-g-progress);
   --sh-sm:0 2px 12px rgba(0,0,0,.40);
   --sh-md:0 4px 24px rgba(0,0,0,.50);
   --sh-lg:0 8px 40px rgba(0,0,0,.60);
@@ -82,7 +116,7 @@
 .mobile-app *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 .mobile-app{width:100%;height:100%;overflow-x:hidden}
 .mobile-app{
-  font-family:"Manrope",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-family:var(--go-font-sans);
   font-weight:500;font-size:15px;line-height:1.5;letter-spacing:-.005em;
   color:var(--ink);background:var(--bg);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
@@ -674,7 +708,7 @@
 
 /* ── SCAN MODAL ──────────────────────────────────────────── */
 .mobile-app .scan-modal{background:var(--surface);border-radius:var(--r-xl);padding:24px;width:min(420px,calc(100% - 40px));position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:51;box-shadow:var(--sh-lg);animation:popIn .28s var(--spring)}
-.mobile-app .scan-frame{aspect-ratio:16/10;background:linear-gradient(135deg,#0C2A22,#071a12);border-radius:var(--r-lg);display:grid;place-items:center;position:relative;overflow:hidden;margin:16px 0}
+.mobile-app .scan-frame{aspect-ratio:16/10;background:var(--go-g-viewfinder);border-radius:var(--r-lg);display:grid;place-items:center;position:relative;overflow:hidden;margin:16px 0}
 .mobile-app .scan-corner{position:absolute;width:28px;height:28px;border:3px solid var(--g-500)}
 .mobile-app .c1{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
 .mobile-app .c2{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
@@ -1083,3 +1117,115 @@
 
 @keyframes mobile-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .mobile-fade-up { animation: mobile-fade-up 0.28s cubic-bezier(.25,.8,.25,1); }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UNIFIED SURFACE LAYER — placed last so it wins the cascade.
+   ----------------------------------------------------------------------------
+   The mobile app matched the iPad app on colour already; what made it read as
+   a different product was SURFACE:
+
+     1. a flat #F6FAF8 page behind everything, where iPad has an ambient mesh
+     2. dark-navy gradient heroes (#0C2A22 → #0F3D2E) on Login, More and the
+        identity card — a palette used nowhere else in GateOne
+
+   Both are corrected here using the shared tokens. Nothing in this section
+   changes layout, navigation, flow, component structure or touch targets:
+   it is background, surface and text colour only.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Ambient background, shared with iPad ──────────────────────────────── */
+.mobile-app{
+  background:var(--go-bg-mesh);
+  background-attachment:fixed;
+}
+.mobile-app[data-theme="dark"]{
+  background:var(--go-dark-bg-mesh);
+}
+/* Let the mesh show through the full-height page shells that previously
+   painted a flat --bg over it. */
+.mobile-app .login-page,
+.mobile-app .entry-page{background:transparent}
+
+/* ── 2. Glass heroes, replacing the dark-navy gradients ───────────────────── */
+.mobile-app .login-hero,
+.mobile-app .more-header{
+  background:var(--go-glass);
+  backdrop-filter:var(--go-glass-blur);
+  -webkit-backdrop-filter:var(--go-glass-blur);
+  border-bottom:1px solid var(--go-glass-line);
+  box-shadow:var(--go-sh-1);
+}
+.mobile-app[data-theme="dark"] .login-hero,
+.mobile-app[data-theme="dark"] .more-header{
+  background:var(--go-dark-glass);
+  border-bottom-color:var(--line);
+}
+
+/* Login hero — text flips from white-on-navy to ink-on-glass */
+.mobile-app .login-hero h1{color:var(--ink)}
+.mobile-app .login-hero p{color:var(--muted)}
+.mobile-app .login-stat{color:var(--muted)}
+.mobile-app .login-stat i{background:var(--g-500);box-shadow:0 0 0 3px var(--g-glow)}
+.mobile-app .login-logo{
+  background:var(--g-hero);
+  border:1px solid var(--line);
+  box-shadow:var(--sh-sm);
+  border-radius:var(--r-xl);
+}
+
+/* More / profile header */
+.mobile-app .profile-av{
+  background:var(--go-g-brand);
+  border:1.5px solid var(--go-brand-line);
+  color:#fff;
+  border-radius:var(--r-2xl);
+}
+.mobile-app .profile-name{color:var(--ink)}
+.mobile-app .profile-role{color:var(--muted)}
+.mobile-app .profile-badge{
+  background:var(--moss-soft);
+  border:1px solid rgba(15,122,90,.22);
+  color:var(--moss);
+}
+
+/* Identity summary card — same treatment, stays a distinct raised surface */
+.mobile-app .id-card-mini{
+  background:var(--surface);
+  border:1px solid var(--line);
+  box-shadow:var(--sh-sm);
+}
+.mobile-app .id-card-mini .av-sm{background:var(--go-g-brand);color:#fff}
+.mobile-app .id-card-mini h4{color:var(--ink)}
+.mobile-app .id-card-mini p{color:var(--muted)}
+.mobile-app .id-chip{background:var(--moss-soft);color:var(--moss)}
+
+/* ── 3. Remaining literal accent hexes resolved to the shared token ───────── */
+.mobile-app .av,
+.mobile-app .iq-av,
+.mobile-app .pa-av,
+.mobile-app .pa-quick-av,
+.mobile-app .hpe-av,
+.mobile-app .qp-modal-av{background:var(--go-g-brand)}
+
+/* ── 4. Sticky-CTA scrims follow the ambient background, not a flat fill ──── */
+.mobile-app .sticky-cta,
+.mobile-app .sticky-cta-inflow,
+.mobile-app .mobile-thumb-zone{
+  background:linear-gradient(180deg,rgba(246,250,248,0) 0%,var(--go-bg-2) 70%);
+}
+.mobile-app[data-theme="dark"] .sticky-cta,
+.mobile-app[data-theme="dark"] .sticky-cta-inflow,
+.mobile-app[data-theme="dark"] .mobile-thumb-zone{
+  background:linear-gradient(180deg,rgba(11,23,18,0) 0%,var(--go-dark-bg) 70%);
+}
+
+/* ── 5. Headers sit on the mesh rather than a flat surface ────────────────── */
+.mobile-app .mhdr,
+.mobile-app .visitors-hdr{
+  background:var(--go-glass);
+  backdrop-filter:var(--go-glass-blur);
+  -webkit-backdrop-filter:var(--go-glass-blur);
+}
+.mobile-app[data-theme="dark"] .mhdr,
+.mobile-app[data-theme="dark"] .visitors-hdr{background:var(--go-dark-glass)}
+.mobile-app .home-header{background:transparent}
