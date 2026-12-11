@@ -186,7 +186,13 @@ export default function MobileHomePage() {
         {/* Pre-Approved Today */}
         <div className="section-hdr">
           <h3>Pre-Approved Today</h3>
-          <span className="see-all">{PRE_APPROVED_TODAY.length} expected →</span>
+          <button
+            type="button"
+            className="see-all"
+            onClick={() => router.push("/mobile/pre-approved")}
+          >
+            {PRE_APPROVED_TODAY.length} expected →
+          </button>
         </div>
         <div className="pa-today-queue">
           {PRE_APPROVED_TODAY.map((p) => (
@@ -199,7 +205,12 @@ export default function MobileHomePage() {
                 </div>
               </div>
               <span className="pa-today-slot">{p.timeSlot}</span>
-              <button type="button" className="pa-today-btn">
+              <button
+                type="button"
+                className="pa-today-btn"
+                onClick={() => router.push("/mobile/pre-approved")}
+                aria-label={`Verify ${p.name}`}
+              >
                 Verify
               </button>
             </div>

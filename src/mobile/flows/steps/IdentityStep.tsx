@@ -132,7 +132,12 @@ export function IdentityStep({
             <Field label="Expiry date" value={draft.idExpiry} onChange={(v) => patch({ idExpiry: v })} />
           </div>
           <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
-            <button type="button" onClick={() => setPhase("capture")} className="btn btn-secondary">
+            <button
+              type="button"
+              onClick={() => setPhase("capture")}
+              className="btn btn-secondary"
+              style={{ flex: 1 }}
+            >
               Rescan
             </button>
             <button type="button" onClick={confirm} className="btn btn-primary" style={{ flex: 2 }}>

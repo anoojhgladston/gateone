@@ -34,7 +34,7 @@ export function PhotoPrompt({ onDone }: { onDone: (photoData?: string) => void }
         Stored for security verification, audit history, and visitor records.
       </p>
       <div style={{ display: "flex", gap: 10 }}>
-        <button type="button" onClick={() => onDone(undefined)} className="btn btn-secondary">
+        <button type="button" onClick={() => onDone(undefined)} className="btn btn-secondary" style={{ flex: 1 }}>
           Skip
         </button>
         <button type="button" onClick={() => setCapturing(true)} className="btn btn-primary" style={{ flex: 2 }}>

@@ -1,5 +1,10 @@
 "use client";
 
+// Imported here, not in the /mobile layout, so every route that renders the
+// shell is styled — /register lives outside /mobile and previously loaded no
+// mobile CSS at all.
+import "@/mobile/assets/tokens.css";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useStore } from "@/store/useStore";
@@ -7,6 +12,7 @@ import { Icon } from "@/lib/icons";
 import { MobileIcon } from "@/shared/components/MobileIcon";
 import { warmDirectoryCache } from "@/mobile/services/offlineCache";
 import { useMobileTheme } from "@/mobile/services/theme";
+import { MobileBottomNav } from "@/mobile/components/MobileBottomNav";
 
 function OfflineBanner() {
   const [online, setOnline] = useState(true);
@@ -47,6 +53,7 @@ export function MobileShell({
   showHeader = true,
   fullBleed = false,
   publicMode = false,
+  showNav,
 }: {
   children: React.ReactNode;
   title?: string;
@@ -55,6 +62,9 @@ export function MobileShell({
   fullBleed?: boolean;
   /** True for unauthenticated, visitor-facing screens (e.g. /register) — hides the officer/gate chip. */
   publicMode?: boolean;
+  /** Bottom navigation. Defaults off for full-bleed wizards and public screens,
+   *  which own the bottom of the screen with their own sticky action bar. */
+  showNav?: boolean;
 }) {
   const user = useStore((s) => s.user);
   const gate = useStore((s) => s.gate);
@@ -64,8 +74,19 @@ export function MobileShell({
     warmDirectoryCache();
   }, []);
 
+  // The iPad app's `.app` wrapper (globals.css) centres and pads every route.
+  // CSS `:has()` neutralises it on first paint; this class is the fallback for
+  // engines without `:has()`. Removed on unmount so the iPad app is unaffected.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("go-mobile-route");
+    return () => root.classList.remove("go-mobile-route");
+  }, []);
+
+  const nav = showNav ?? (!fullBleed && !publicMode);
+
   return (
-    <div className="mobile-app" data-theme={theme}>
+    <div className="mobile-app" data-theme={theme} data-nav={nav ? "on" : "off"}>
       <OfflineBanner />
       {showHeader && (
         <div className="mhdr">
@@ -97,9 +118,13 @@ export function MobileShell({
           )}
         </div>
       )}
-      <main className={fullBleed ? "" : "mobile-safe-bottom"} style={fullBleed ? undefined : { padding: "20px" }}>
+      <main
+        className={`mobile-scroll${fullBleed ? "" : " mobile-safe-bottom"}`}
+        style={fullBleed ? undefined : { padding: "20px" }}
+      >
         {children}
       </main>
+      {nav && <MobileBottomNav />}
     </div>
   );
 }

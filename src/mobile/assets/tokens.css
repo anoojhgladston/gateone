@@ -148,7 +148,7 @@
 /* ── TOPBAR / HEADER ────────────────────────────────────── */
 .mobile-app .mhdr{
   display:flex;align-items:center;gap:12px;
-  padding:12px 20px;padding-top:max(14px,calc(env(safe-area-inset-top)+10px));
+  padding:12px 20px;padding-top:max(14px,calc(env(safe-area-inset-top) + 10px));
   background:var(--surface);border-bottom:1px solid var(--line);
   position:sticky;top:0;z-index:20;
 }
@@ -280,7 +280,7 @@
 .mobile-app .login-page{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
 .mobile-app .login-hero{
   background:var(--g-hero);
-  padding:max(40px,calc(env(safe-area-inset-top)+32px)) 28px 36px;
+  padding:max(40px,calc(env(safe-area-inset-top) + 32px)) 28px 36px;
   display:flex;flex-direction:column;gap:24px;
 }
 .mobile-app .login-logo{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.1);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18)}
@@ -291,7 +291,7 @@
 .mobile-app .login-stat{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.55);font-weight:600}
 .mobile-app .login-stat i{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.22);animation:lpulse 2s infinite}
 @keyframes lpulse{0%,100%{opacity:1}50%{opacity:.4}}
-.mobile-app .login-form{flex:1;background:var(--surface);border-radius:28px 28px 0 0;margin-top:-20px;padding:28px 24px;padding-bottom:max(32px,calc(env(safe-area-inset-bottom)+28px));display:flex;flex-direction:column;gap:18px}
+.mobile-app .login-form{flex:1;background:var(--surface);border-radius:28px 28px 0 0;margin-top:-20px;padding:28px 24px;padding-bottom:max(32px,calc(env(safe-area-inset-bottom) + 28px));display:flex;flex-direction:column;gap:18px}
 .mobile-app .login-form h2{font-size:20px;font-weight:700;color:var(--ink)}
 .mobile-app .login-divider{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;font-weight:600}
 .mobile-app .login-divider:before,
@@ -311,7 +311,7 @@
 
 /* ── HOME PAGE ───────────────────────────────────────────── */
 .mobile-app .home-header{
-  padding:max(20px,calc(env(safe-area-inset-top)+12px)) 20px 28px;
+  padding:max(20px,calc(env(safe-area-inset-top) + 12px)) 20px 28px;
   background:linear-gradient(175deg,rgba(14,138,102,.08) 0%,transparent 100%);
 }
 .mobile-app .home-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
@@ -329,7 +329,7 @@
 .mobile-app .stat-item:last-child{border-right:0}
 .mobile-app .stat-val{color:var(--ink);font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .mobile-app .stat-lbl{color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:2px}
-.mobile-app .home-body{flex:1;padding:16px 20px;padding-bottom:calc(var(--nav-h)+24px)}
+.mobile-app .home-body{flex:1;padding:16px 20px;padding-bottom:calc(var(--nav-h) + 24px)}
 .mobile-app .section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .mobile-app .section-hdr h3{font-size:15px;font-weight:700;letter-spacing:-.015em}
 .mobile-app .see-all{font-size:13px;color:var(--g-500);font-weight:700;cursor:pointer}
@@ -425,7 +425,7 @@
 /* ── ENTRY FLOW ──────────────────────────────────────────── */
 .mobile-app .entry-page{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
 .mobile-app .entry-hdr{
-  padding:max(14px,calc(env(safe-area-inset-top)+10px)) 20px 0;
+  padding:max(14px,calc(env(safe-area-inset-top) + 10px)) 20px 0;
   background:transparent;border-bottom:1px solid var(--line);
 }
 .mobile-app .entry-hdr-top{display:flex;align-items:center;gap:12px;padding-bottom:14px}
@@ -453,7 +453,7 @@
 .mobile-app .es-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin-bottom:4px}
 .mobile-app .es-sub{font-size:12px;line-height:1.35;color:var(--muted);margin-bottom:20px}
 .mobile-app .field-label{color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:6px}
-.mobile-app .step-footer{padding:12px 20px;padding-bottom:max(20px,calc(env(safe-area-inset-bottom)+12px));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px}
+.mobile-app .step-footer{padding:12px 20px;padding-bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px}
 
 /* Sticky wizard footer (Back / Continue) */
 .mobile-app .bottom-action{
@@ -588,7 +588,7 @@
 .mobile-app .pass-id{font-family:monospace;font-size:14px;letter-spacing:.06em;color:var(--g-500)}
 
 /* ── VISITORS PAGE ───────────────────────────────────────── */
-.mobile-app .visitors-hdr{background:var(--surface);border-bottom:1px solid var(--line);padding:max(14px,calc(env(safe-area-inset-top)+10px)) 20px 0;position:sticky;top:0;z-index:20}
+.mobile-app .visitors-hdr{background:var(--surface);border-bottom:1px solid var(--line);padding:max(14px,calc(env(safe-area-inset-top) + 10px)) 20px 0;position:sticky;top:0;z-index:20}
 .mobile-app .visitors-htop{display:flex;align-items:center;gap:12px;padding-bottom:14px}
 .mobile-app .visitors-htop h2{flex:1;font-size:18px;font-weight:700}
 .mobile-app .search-bar{position:relative;margin:0 20px 12px}
@@ -598,7 +598,7 @@
 .mobile-app .vtabs{display:flex;gap:0;padding:0 20px 0;border-bottom:2px solid var(--line)}
 .mobile-app .vtab{flex:1;text-align:center;padding:10px 0 12px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;position:relative;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.18s}
 .mobile-app .vtab.active{color:var(--g-500);border-bottom-color:var(--g-500)}
-.mobile-app .visitors-body{flex:1;padding:14px 20px;padding-bottom:calc(var(--nav-h)+20px)}
+.mobile-app .visitors-body{flex:1;padding:14px 20px;padding-bottom:calc(var(--nav-h) + 20px)}
 
 /* ── VISITOR CARD ────────────────────────────────────────── */
 .mobile-app .vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-bottom:10px;box-shadow:var(--sh-sm);cursor:pointer;transition:all .18s}
@@ -648,13 +648,13 @@
 .mobile-app .pa-empty-icon{font-size:32px;margin-bottom:10px}
 
 /* ── MORE PAGE ───────────────────────────────────────────── */
-.mobile-app .more-header{background:var(--g-header);padding:max(20px,calc(env(safe-area-inset-top)+14px)) 20px 28px}
+.mobile-app .more-header{background:var(--g-header);padding:max(20px,calc(env(safe-area-inset-top) + 14px)) 20px 28px}
 .mobile-app .more-profile{display:flex;align-items:center;gap:14px}
 .mobile-app .profile-av{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff;overflow:hidden}
 .mobile-app .profile-name{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.02em}
 .mobile-app .profile-role{font-size:12px;color:rgba(255,255,255,.55);font-weight:500;margin-top:2px}
 .mobile-app .profile-badge{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 10px;background:rgba(52,211,153,.15);border-radius:var(--r-full);border:1px solid rgba(52,211,153,.25);font-size:11px;font-weight:700;color:#34D399}
-.mobile-app .more-body{padding:16px 20px;padding-bottom:calc(var(--nav-h)+24px)}
+.mobile-app .more-body{padding:16px 20px;padding-bottom:calc(var(--nav-h) + 24px)}
 .mobile-app .settings-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px;box-shadow:var(--sh-sm)}
 .mobile-app .settings-hdr{padding:12px 16px 8px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line)}
 .mobile-app .settings-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:.18s}
@@ -677,7 +677,7 @@
 .mobile-app .drawer{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(var(--shell-w),100%);max-height:88dvh;background:var(--surface);border-radius:24px 24px 0 0;z-index:51;animation:drawerIn .28s var(--spring);overflow:hidden;display:flex;flex-direction:column}
 @keyframes drawerIn{from{transform:translateX(-50%) translateY(24px);opacity:.8}to{transform:translateX(-50%) translateY(0);opacity:1}}
 .mobile-app .drawer-handle{width:36px;height:4px;background:var(--line-2);border-radius:2px;margin:12px auto 0;flex:none}
-.mobile-app .drawer-body{padding:16px 20px;padding-bottom:max(24px,calc(env(safe-area-inset-bottom)+16px));overflow-y:auto;flex:1}
+.mobile-app .drawer-body{padding:16px 20px;padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 16px));overflow-y:auto;flex:1}
 .mobile-app .drawer-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .mobile-app .drawer-hdr h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
 .mobile-app .close-btn{width:32px;height:32px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
@@ -748,7 +748,7 @@
 .mobile-app .filter-chip.active{border-color:var(--g-500);color:var(--g-500);background:var(--g-50)}
 
 /* ── RESPONSIVE / TABLET ─────────────────────────────────── */
-@media(min-width:431px){
+@media(min-width:768px) and (min-height:600px){
   .mobile-app{border-left:1px solid var(--line);border-right:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -900,7 +900,7 @@
 /* Fix review sticky: ensure step-footer always fixed at flex-column bottom */
 .mobile-app .entry-page{height:100dvh} /* override min-height so flex footer stays pinned */
 .mobile-app .entry-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;padding-bottom:8px}
-.mobile-app .step-footer{flex:none;padding:12px 20px;padding-bottom:max(20px,calc(env(safe-area-inset-bottom)+12px));background:var(--surface);border-top:1px solid var(--line);display:flex;gap:10px}
+.mobile-app .step-footer{flex:none;padding:12px 20px;padding-bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));background:var(--surface);border-top:1px solid var(--line);display:flex;gap:10px}
 
 /* ── BUG FIX: entry-page always-visible cascade conflict ─────
    .entry-page{display:flex} (specificity 0,1,0) was declared
@@ -971,7 +971,7 @@
    than stretching edge-to-edge. Same markup, same fields, same
    flow throughout — layout reflow + touch-target sizing only.
    ════════════════════════════════════════════════════════════ */
-@media(min-width:768px){
+@media(min-width:768px) and (min-height:600px){
   .mobile-app{--shell-w:760px;--content-w:520px}
   .mobile-app{font-size:15.5px}                              /* arm's-length / outdoor readability */
   .mobile-app{box-shadow:none}
@@ -1029,7 +1029,7 @@
   .mobile-app .vtab{padding:13px 0 15px}
 }
 
-@media(min-width:1024px){
+@media(min-width:1024px) and (min-height:600px){
   .mobile-app{--shell-w:880px;--content-w:560px}
   .mobile-app .mhdr,
 .mobile-app .visitors-hdr,
@@ -1136,7 +1136,6 @@
 /* ── 1. Ambient background, shared with iPad ──────────────────────────────── */
 .mobile-app{
   background:var(--go-bg-mesh);
-  background-attachment:fixed;
 }
 .mobile-app[data-theme="dark"]{
   background:var(--go-dark-bg-mesh);
@@ -1229,3 +1228,196 @@
 .mobile-app[data-theme="dark"] .mhdr,
 .mobile-app[data-theme="dark"] .visitors-hdr{background:var(--go-dark-glass)}
 .mobile-app .home-header{background:transparent}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   MOBILE APP SHELL — real-device layout. Placed last so it wins the cascade.
+   ----------------------------------------------------------------------------
+   The app previously rendered as a plain block inside the iPad app's `.app`
+   wrapper. That produced four real defects on phones:
+
+     1. `.app` (globals.css) applies `padding:0 8px`, so the mobile app was
+        inset 8px each side and never filled the viewport.
+     2. `.mobile-app` was `display:block; min-height:100dvh; overflow:hidden`.
+        Short screens left a dead region below the content with the sticky
+        action bar floating in the middle of the screen; `overflow:hidden`
+        clipped anything taller with no scroller to reach it.
+     3. Nothing was a scroll container, so `-webkit-overflow-scrolling` and
+        momentum scrolling never applied.
+     4. `.bottom-nav` was `position:fixed`, which needs manual padding on
+        every screen to stop it covering content, and mishandles the iOS
+        home-indicator inset.
+
+   The shell is now a fixed-height flex column: header, one scrolling region,
+   bottom nav. Colour, type, spacing and every component style are unchanged.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Escape the iPad app's centred, padded page wrapper. :has() covers the
+      first paint; the html class (set by MobileShell) is the fallback for
+      engines without :has(). */
+.app:has(> .mobile-app),
+.app:has(.mobile-app),
+html.go-mobile-route .app{
+  padding:0;
+  max-width:none;
+  min-height:0;
+}
+
+/* 2. The shell owns exactly one viewport and never scrolls itself. */
+.mobile-app{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  max-width:none;
+  height:100dvh;
+  min-height:100dvh;
+  max-height:100dvh;
+  margin:0;
+  overflow:hidden;
+  overflow-x:clip;
+}
+/* dvh is well supported, but keep a vh floor for older iOS. */
+@supports not (height: 100dvh){
+  .mobile-app{height:100vh;min-height:100vh;max-height:100vh}
+}
+
+/* 3. Header and nav are fixed bands; everything between them scrolls. */
+.mobile-app > .mhdr{flex:0 0 auto;position:relative;top:auto}
+.mobile-app > .bottom-nav{
+  flex:0 0 auto;
+  position:relative;
+  left:auto;bottom:auto;transform:none;
+  width:100%;max-width:none;
+  border-radius:0;
+  border-left:0;border-right:0;
+  box-shadow:0 -8px 24px -16px rgba(16,40,32,.22);
+}
+
+/* 4. The single scroll region — real touch + momentum scrolling. */
+.mobile-app .mobile-scroll{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  scrollbar-width:none;
+}
+.mobile-app .mobile-scroll::-webkit-scrollbar{display:none}
+
+/* Full-bleed wizards pass their own padding; give everything a safe-area
+   floor at the bottom of the scroll region rather than a fixed-nav offset. */
+.mobile-app .mobile-scroll.mobile-safe-bottom{
+  padding-bottom:max(20px, env(safe-area-inset-bottom)) !important;
+}
+.mobile-app[data-nav="off"] .mobile-scroll{
+  padding-bottom:max(12px, env(safe-area-inset-bottom));
+}
+
+/* 5. The nav is in normal flow now, so the per-screen offsets that existed to
+      clear a fixed nav are dead space. */
+.mobile-app .home-body,
+.mobile-app .more-body,
+.mobile-app .visitors-body{padding-bottom:16px}
+.mobile-app .sticky-cta{padding-bottom:12px}
+
+/* 6. Page shells inside the scroller must not each claim a full viewport. */
+.mobile-app .login-page,
+.mobile-app .entry-page{min-height:0;height:auto}
+.mobile-app .entry-page{display:flex;flex-direction:column;flex:1}
+.mobile-app .entry-body{overflow:visible;flex:0 1 auto}
+
+/* 7. Sticky action bars stick to the bottom of the scroll region. */
+.mobile-app .bottom-action,
+.mobile-app .step-footer{
+  position:sticky;bottom:0;z-index:20;
+  padding-bottom:max(14px, calc(env(safe-area-inset-bottom) + 6px));
+}
+
+/* 8. Safe-area insets at the top band. */
+.mobile-app > .mhdr{padding-top:max(12px, calc(env(safe-area-inset-top) + 8px))}
+
+/* 9. Nothing may push the layout sideways on a narrow phone. */
+.mobile-app img,
+.mobile-app video,
+.mobile-app canvas,
+.mobile-app svg{max-width:100%}
+.mobile-app input,
+.mobile-app select,
+.mobile-app textarea{max-width:100%}
+.mobile-app .field-row,
+.mobile-app .bio-row,
+.mobile-app .modal-acts,
+.mobile-app .detail-grid,
+.mobile-app .success-grid,
+.mobile-app .pa-meta{min-width:0}
+.mobile-app .field-row > *,
+.mobile-app .phone-row > *{min-width:0}
+
+/* 10. 320px is the narrowest phone still in use — stop the 3-up action grid
+       and the 4-up stat row from forcing horizontal overflow there. */
+@media(max-width:359px){
+  .mobile-app .action-grid{grid-template-columns:1fr 1fr}
+  .mobile-app .stats-row{grid-template-columns:1fr 1fr}
+  .mobile-app .quick-grid{grid-template-columns:1fr 1fr}
+  .mobile-app .nav-btn{font-size:10px}
+  .mobile-app .section-gap,
+  .mobile-app .home-body,
+  .mobile-app .entry-body,
+  .mobile-app .visitors-body{padding-left:14px;padding-right:14px}
+}
+
+/* 11. iOS zooms the page when a focused input is under 16px. */
+@supports (-webkit-touch-callout: none){
+  .mobile-app input,
+  .mobile-app select,
+  .mobile-app textarea{font-size:16px}
+}
+
+/* 12. Minimum comfortable tap target, product-wide. */
+.mobile-app .pa-today-btn,
+.mobile-app .hpe-qp,
+.mobile-app .hpe-cont,
+.mobile-app .iq-exit-pill,
+.mobile-app .see-all{min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center}
+
+/* ── Link reset ──────────────────────────────────────────────────────────────
+   Tailwind's preflight is disabled project-wide (tailwind.config.ts) so the
+   browser's default anchor styling applies. Every <Link> in the mobile app —
+   bottom-nav items, header back buttons, card links — was rendering
+   underlined and in the UA link colour. */
+.mobile-app a{text-decoration:none;color:inherit}
+.mobile-app a:focus-visible{text-decoration:none}
+
+/* ── Wizard screens: pin the action bar to the bottom ────────────────────────
+   The entry and self-registration flows have no bottom nav and end in a
+   sticky action bar. When a step's content is shorter than the viewport,
+   `position:sticky` has nothing to stick to, so Back/Continue floated in the
+   middle of the screen with dead space beneath. Making the scroll region a
+   flex column lets the bar take the remaining space. */
+.mobile-app[data-nav="off"] .mobile-scroll{display:flex;flex-direction:column}
+.mobile-app[data-nav="off"] .mobile-scroll > *{flex:0 0 auto}
+.mobile-app[data-nav="off"] .mobile-scroll > .bottom-action,
+.mobile-app[data-nav="off"] .mobile-scroll > .step-footer{margin-top:auto}
+
+/* The direct-entry flow renders .entry-section straight into the scroll
+   region rather than inside a padded .entry-body, so it needs the same
+   gutter the rest of the wizard uses. */
+.mobile-app .mobile-scroll > .entry-section{padding-left:20px;padding-right:20px}
+@media(max-width:359px){
+  .mobile-app .mobile-scroll > .entry-section{padding-left:14px;padding-right:14px}
+}
+
+/* `.btn` is width:100% by design (it is normally a full-width stacked action).
+   Inside a flex row that makes an item with no explicit `flex` claim the whole
+   line and collapse its siblings to zero width — which is exactly how the
+   "Confirm & Continue" action on the identity step became unclickable.
+   Give flex children a 0 basis so they always share the row. */
+.mobile-app .bottom-action > .btn,
+.mobile-app .step-footer > .btn,
+.mobile-app .modal-acts > .btn,
+.mobile-app .bio-row > .btn{flex:1 1 0;min-width:0}
+
+/* Duration chips were 33px tall — under the 44pt touch floor the rest of the
+   app already meets. */
+.mobile-app .filter-chip,
+.mobile-app .vtab{min-height:var(--tap)}

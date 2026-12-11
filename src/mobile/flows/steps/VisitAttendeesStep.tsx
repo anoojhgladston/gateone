@@ -259,7 +259,7 @@ function AddVisitorForm({
       )}
 
       <div style={{ display: "flex", gap: 10, marginTop: 8 }}>
-        <button type="button" onClick={onCancel} className="btn btn-secondary">
+        <button type="button" onClick={onCancel} className="btn btn-secondary" style={{ flex: 1 }}>
           Cancel
         </button>
         <button
