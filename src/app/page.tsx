@@ -16,6 +16,10 @@ const Arrow = () => (
 
 type App = {
   href: string;
+  /** The web admin is a static HTML application, not an app-router route, so it
+   *  is linked with a plain anchor: a Next <Link> would RSC-prefetch /web and
+   *  log a 404 on every landing-page view. */
+  external?: boolean;
   route: string;
   role: string;
   title: string;
@@ -53,6 +57,7 @@ const APPS: App[] = [
     desc: "The administration and management console. Approve vendor requests, manage worker rosters and documents, configure sites and gates, and report across the whole operation.",
     tags: ["Approvals", "Rosters", "Documents", "Reporting"],
     preview: "/previews/web.png",
+    external: true,
   },
 ];
 
@@ -89,33 +94,46 @@ export default function Landing() {
       </header>
 
       <nav className="go-grid" aria-label="GateOne applications">
-        {APPS.map((a) => (
-          <Link key={a.href} href={a.href} className="go-card">
-            <div className={`go-preview${a.phone ? " go-preview--phone" : ""}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={a.preview} alt={`${a.title} preview`} loading="lazy" />
+        {APPS.map((a) => {
+          const content = (
+            <>
+          <div className={`go-preview${a.phone ? " go-preview--phone" : ""}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={a.preview} alt={`${a.title} preview`} loading="lazy" />
+          </div>
+          <div className="go-body">
+            <div className="go-role">{a.role}</div>
+            <h2 className="go-title">{a.title}</h2>
+            <p className="go-desc">{a.desc}</p>
+            <div className="go-tags">
+              {a.tags.map((t) => (
+                <span className="go-tag" key={t}>
+                  {t}
+                </span>
+              ))}
             </div>
-            <div className="go-body">
-              <div className="go-role">{a.role}</div>
-              <h2 className="go-title">{a.title}</h2>
-              <p className="go-desc">{a.desc}</p>
-              <div className="go-tags">
-                {a.tags.map((t) => (
-                  <span className="go-tag" key={t}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-              <div className="go-cta">
-                <b>
-                  Launch
-                  <Arrow />
-                </b>
-                <span className="go-route">{a.route}</span>
-              </div>
+            <div className="go-cta">
+              <b>
+                Launch
+                <Arrow />
+              </b>
+              <span className="go-route">{a.route}</span>
             </div>
-          </Link>
-        ))}
+          </div>
+            </>
+          );
+          // The web admin is a static HTML application, not an app-router
+          // route, so it gets a plain anchor.
+          return a.external ? (
+            <a key={a.href} href={a.href} className="go-card">
+              {content}
+            </a>
+          ) : (
+            <Link key={a.href} href={a.href} className="go-card">
+              {content}
+            </Link>
+          );
+        })}
       </nav>
 
       <footer className="go-foot">
